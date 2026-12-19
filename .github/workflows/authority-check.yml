@@ -1,0 +1,19 @@
+name: Sandbox authority CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  gate:
+    name: sandbox-authority-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reject intentional sandbox failure marker
+        run: test ! -e authority-ci-block
